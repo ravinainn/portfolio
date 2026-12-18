@@ -1,9 +1,7 @@
 import React from "react";
-import CompanyDetail from "./_components/CompanyDetail";
-import EducationDetail from "./_components/EducationDetail";
 import Skill from "./_components/Skill";
 
-const SkillSet = () => {
+const SkillSet = ({ groups = [] }) => {
   return (
     <div className="pt-20 flex flex-col gap-8 md:flex-row md:gap-0 md:justify-between">
       <div className="md:w-2/5">
@@ -15,20 +13,13 @@ const SkillSet = () => {
         <div>
           <h2 className="text-xs font-extrabold pb-4">SKILLS</h2>
           <div className="flex flex-col gap-4">
-            <Skill
-              domain={"Frontend"}
-              skills={"ReactJS, TailwindCSS, NextJS"}
-            />
-            <Skill
-              domain={"Backend"}
-              skills={
-                "Spring/Spring Boot, PostgreSQL ,NodeJS, ExpressJS, MySQL, MongoDB, NextJS"
-              }
-            />
-            <Skill
-              domain={"Language"}
-              skills={"C/C++, Python, Java, Javascript"}
-            />
+            {groups.map((group) => (
+              <Skill
+                key={group.id}
+                domain={group.domain}
+                skills={group.skills}
+              />
+            ))}
           </div>
         </div>
       </div>

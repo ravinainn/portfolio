@@ -1,9 +1,9 @@
 import ProjectCard from "../projectCard";
 
-export default function Project() {
+export default function Project({ items = [] }) {
   return (
     <div className="py-20">
-      <ProjectCard />
+      <ProjectCard items={items} />
     </div>
   );
 }
